@@ -18,9 +18,9 @@ also prepares hear_case payloads for new cases. No private key needed.
 
 ## Contract
 
-GenLayer Studio chain 61999 contract `__CONTRACT__`.
+GenLayer Studio chain 61999 contract `0x30c3560E5CA84A57aD4a9BE5455128387B0F5531`.
 
-Explorer https://genlayer-explorer.vercel.app/address/__CONTRACT__
+Explorer https://genlayer-explorer.vercel.app/address/0x30c3560E5CA84A57aD4a9BE5455128387B0F5531
 
 ## Why this needs GenLayer
 

@@ -20,8 +20,8 @@ Seeded cases cover a freelancer payment dispute and a refund dispute.
 Evidence:
 - Repo: https://github.com/commandku/clarke-courtroom-genlayer
 - Demo: https://commandku.github.io/clarke-courtroom-genlayer/
-- Contract: __CONTRACT__ on GenLayer Studio chain 61999
-- Explorer: https://genlayer-explorer.vercel.app/address/__CONTRACT__
+- Contract: 0x30c3560E5CA84A57aD4a9BE5455128387B0F5531 on GenLayer Studio chain 61999
+- Explorer: https://genlayer-explorer.vercel.app/address/0x30c3560E5CA84A57aD4a9BE5455128387B0F5531
 
 Points rationale: direct response to steward feedback, working product
 instead of prototype, core GenLayer adjudication with visible AI
