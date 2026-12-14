@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarke Courtroom for GenLayer</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main>
+<section class="hero">
+<p class="eyebrow">Built by gracetyn</p>
+<h1>Clarke Courtroom</h1>
+<p>Clarke is back as a working AI courtroom, not a landing page. Bring a claim, a defense, and one evidence page for each side. GenLayer validators read both pages, an LLM inside the contract judges like a court, and consensus settles the ruling on chain with reasoning attached.</p>
+<div class="badges"><span>GenLayer Studio 61999</span><span>Two sided AI adjudication</span><span>Reasoning stored on chain</span><span>No private key needed</span></div>
+</section>
+<section class="card">
+<h2>Live rulings from the contract</h2>
+<p id="liveStatus">Reading rulings from GenLayer Studio...</p>
+<div id="rulings"></div>
+</section>
+<section class="grid">
+<article class="card">
+<h2>Bring a case</h2>
+<label>Case title<input id="title" maxlength="100" placeholder="Designer payment dispute"></label>
+<label>Claim<textarea id="claim" maxlength="600" placeholder="The designer delivered on time and deserves payment"></textarea></label>
+<label>Defense<textarea id="defense" maxlength="600" placeholder="The client says delivery was late and incomplete"></textarea></label>
+<label>Claim evidence URL<input id="claimUrl" placeholder="https://..."></label>
+<label>Defense evidence URL<input id="defenseUrl" placeholder="https://..."></label>
+<button id="prepare">Prepare case payload</button>
+<pre id="payload">Your payload will appear here.</pre>
+</article>
+<article class="card">
+<h2>How the court decides</h2>
+<ol>
+<li>Validators independently fetch the claim evidence and defense evidence pages.</li>
+<li>An LLM judge inside the contract weighs both sides.</li>
+<li>It must quote one exact phrase from each evidence page.</li>
+<li>Validators agree on CLAIM_UPHELD, CLAIM_REJECTED, or SPLIT.</li>
+<li>Verdict, judge reasoning, and both quotes are stored on chain.</li>
+</ol>
+<p>Subjective dispute adjudication is the core GenLayer use case. A normal chain cannot read two evidence pages and judge between them.</p>
+<p>Testnet only. The contract holds no funds and has no admin role.</p>
+</article>
+</section>
+</main>
+<script type="module" src="assets/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Submission draft, not yet submitted
+
+Built by gracetyn.
+
+Title: Clarke Courtroom, a working AI courtroom on GenLayer
+
+Category: Projects (working app plus intelligent contract), or
+Intelligent Contracts if that slot fits better.
+
+Description: Clarke was first submitted as a prototype and stewards
+invited resubmission after building a functional Intelligent Contract
+or working project. Clarke Courtroom is that resubmission. It hears two
+sided disputes: validators fetch claim and defense evidence pages, an
+LLM judge inside the contract weighs both sides and must quote exact
+evidence from each, and consensus settles CLAIM_UPHELD, CLAIM_REJECTED,
+or SPLIT with judge reasoning stored on chain. The live demo renders
+every ruling with reasoning and quotes and prepares new case payloads.
+Seeded cases cover a freelancer payment dispute and a refund dispute.
+
+Evidence:
+- Repo: https://github.com/commandku/clarke-courtroom-genlayer
+- Demo: https://commandku.github.io/clarke-courtroom-genlayer/
+- Contract: __CONTRACT__ on GenLayer Studio chain 61999
+- Explorer: https://genlayer-explorer.vercel.app/address/__CONTRACT__
+
+Points rationale: direct response to steward feedback, working product
+instead of prototype, core GenLayer adjudication with visible AI
+reasoning and seeded live rulings. Comparable accepted work scored 120
+and 200 points.
