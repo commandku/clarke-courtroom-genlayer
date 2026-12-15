@@ -20,8 +20,8 @@ Seeded cases cover a freelancer payment dispute and a refund dispute.
 Evidence:
 - Repo: https://github.com/commandku/clarke-courtroom-genlayer
 - Demo: https://commandku.github.io/clarke-courtroom-genlayer/
-- Contract: 0x30c3560E5CA84A57aD4a9BE5455128387B0F5531 on GenLayer Studio chain 61999
-- Explorer: https://genlayer-explorer.vercel.app/address/0x30c3560E5CA84A57aD4a9BE5455128387B0F5531
+- Contract: 0x6cdcfad8Be002C1e6292f0e75734974A502c79f7 on GenLayer Studio chain 61999
+- Explorer: https://genlayer-explorer.vercel.app/address/0x6cdcfad8Be002C1e6292f0e75734974A502c79f7
 
 Points rationale: direct response to steward feedback, working product
 instead of prototype, core GenLayer adjudication with visible AI
@@ -37,3 +37,9 @@ leader quote absent from their fetched text, in addition to verdict
 agreement. Tests in tests/test_quote_validation.py prove invented
 quotes are rejected in leader and validator checks and exact quotes
 are accepted. Built by gracetyn.
+
+Quote validation redeploy: contract 0x6cdcfad8Be002C1e6292f0e75734974A502c79f7,
+deploy tx 0x7854f5504cd975d5a7530c1e0cdfa7e58afbbbff262492a703ea423cfe87a917.
+Two seeded rulings verified by live read, designer payment dispute
+CLAIM_UPHELD and course refund dispute SPLIT, with quotes present as
+literal substrings of their evidence pages.
