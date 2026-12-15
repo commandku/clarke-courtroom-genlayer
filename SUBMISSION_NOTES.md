@@ -27,3 +27,13 @@ Points rationale: direct response to steward feedback, working product
 instead of prototype, core GenLayer adjudication with visible AI
 reasoning and seeded live rulings. Comparable accepted work scored 120
 and 200 points.
+
+Quote validation update: steward review correctly identified that a
+nonempty invented quote could previously be stored. The contract now
+requires claim_quote and defense_quote to be nonempty literal substrings of the
+corresponding fetched claim and defense evidence pages, at most 240 characters with no
+truncation. Validators independently fetch both pages and reject any
+leader quote absent from their fetched text, in addition to verdict
+agreement. Tests in tests/test_quote_validation.py prove invented
+quotes are rejected in leader and validator checks and exact quotes
+are accepted. Built by gracetyn.

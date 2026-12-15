@@ -16,6 +16,28 @@ MAX_REASON_CHARS = 460
 VERDICTS = ("CLAIM_UPHELD", "CLAIM_REJECTED", "SPLIT")
 
 
+def is_exact_quote(quote, page) -> bool:
+    """True only for a nonempty quote copied literally from page."""
+    if not isinstance(quote, str) or not isinstance(page, str):
+        return False
+    quote = quote.strip()
+    return 0 < len(quote) <= MAX_QUOTE_CHARS and quote in page
+
+
+def exact_quote_or_raise(quote, page, label: str) -> str:
+    """Return the stripped quote only if it appears literally in page.
+
+    Quotes are never truncated here. Truncation could turn a valid
+    quote into text that no longer proves the stored evidence.
+    """
+    if not is_exact_quote(quote, page):
+        raise gl.vm.UserError(
+            "llm " + label + " must be a nonempty literal substring "
+            "of the fetched page and at most 240 characters"
+        )
+    return quote.strip()
+
+
 class ClarkeCourtroom(gl.contract.Contract):
     """A working AI courtroom for two sided disputes, on chain.
 
@@ -25,8 +47,8 @@ class ClarkeCourtroom(gl.contract.Contract):
     fetch BOTH evidence pages and an LLM inside the contract weighs
     claim against defense like a judge. Consensus must agree on the
     verdict. The stored ruling keeps the verdict, the judge reasoning,
-    and one exact evidence quote from each side, so the decision is
-    explainable and auditable. Adjudication of subjective disputes is
+    and one exact evidence quote from each side, each validated as a
+    literal substring of its fetched page, so the decision is explainable and auditable. Adjudication of subjective disputes is
     the core GenLayer use case: nondeterministic web evidence plus LLM
     judgement, settled by validator consensus.
     The contract holds no funds and has no admin role.
@@ -94,7 +116,7 @@ Rules:
 4. CLAIM_UPHELD: claim evidence clearly supports the claim and defense does not defeat it.
 5. CLAIM_REJECTED: defense evidence clearly defeats the claim.
 6. SPLIT: both sides are partly right, or the evidence is genuinely balanced.
-7. Quote one short exact phrase from each evidence page. Never invent quotes.
+7. Quote one short exact phrase from each evidence page. Never invent quotes. Each quote must be copied character for character from its page and be at most 240 characters.
 8. Reasoning must weigh both sides in plain words, like a judge explaining a ruling.
 
 Case:
@@ -136,11 +158,13 @@ Reply as JSON with exactly these keys:
                 if not isinstance(value, str) or len(value.strip()) == 0:
                     raise gl.vm.UserError("llm " + label + " is empty")
 
+            claim_quote = exact_quote_or_raise(claim_quote, claim_page, "claim_quote")
+            defense_quote = exact_quote_or_raise(defense_quote, defense_page, "defense_quote")
             return {
                 "verdict": verdict,
                 "reasoning": reasoning.strip()[:MAX_REASON_CHARS],
-                "claim_quote": claim_quote.strip()[:MAX_QUOTE_CHARS],
-                "defense_quote": defense_quote.strip()[:MAX_QUOTE_CHARS],
+                "claim_quote": claim_quote,
+                "defense_quote": defense_quote,
             }
 
         def validator_fn(leader_result) -> bool:
@@ -150,6 +174,15 @@ Reply as JSON with exactly these keys:
             if not isinstance(leader_data, dict):
                 return False
             if leader_data.get("verdict") not in VERDICTS:
+                return False
+            try:
+                validator_claim_page = fetch(claim_evidence_url, "claim")
+                validator_defense_page = fetch(defense_evidence_url, "defense")
+                if not is_exact_quote(leader_data.get("claim_quote"), validator_claim_page):
+                    return False
+                if not is_exact_quote(leader_data.get("defense_quote"), validator_defense_page):
+                    return False
+            except Exception:
                 return False
             try:
                 own_data = leader_fn()

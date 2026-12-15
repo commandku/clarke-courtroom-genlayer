@@ -53,6 +53,18 @@ exact inputs.
 
 See docs/ARCHITECTURE.md. Tests: python3 tests/test_courtroom.py
 
+## Quote validation
+
+Steward review found that an earlier version could store a nonempty
+quote even if that quote was absent from its source page. That is
+fixed. The leader must return claim_quote and defense_quote as nonempty literal substrings
+of the corresponding fetched claim and defense evidence pages, at most 240 characters, with no
+truncation. Every validator independently fetches both pages and
+rejects the leader result if either quote is not a literal substring
+of the page that validator fetched, in addition to the existing
+verdict agreement check. Invented quotes therefore cannot be stored
+as exact evidence. Local proof: `python3 tests/test_quote_validation.py`.
+
 ## Safety
 
 Testnet only, zero cost. No funds held, no admin role, the web app

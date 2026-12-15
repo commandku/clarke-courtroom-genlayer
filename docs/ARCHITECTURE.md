@@ -12,3 +12,14 @@ hear_case(title, claim, defense, claim_url, defense_url)
 Guardrails: length caps, HTTPS only, evidence URLs must differ, page
 truncation, verdict allowlist, empty reasoning or quotes rejected,
 untrusted data rule against prompt injection.
+
+## Quote validation guardrail
+
+The leader validates each quote after stripping whitespace: nonempty,
+at most 240 characters, never truncated, and present as a literal
+substring of the exact page text it fetched. Validators do not trust
+the leader quotes. Each validator independently fetches the
+claim and defense evidence pages and checks claim_quote and defense_quote against its own fetched text before
+applying the existing verdict agreement check. A quote absent from
+the corresponding fetched page makes the validator return false, so
+unsupported quotes cannot reach storage as exact evidence.
