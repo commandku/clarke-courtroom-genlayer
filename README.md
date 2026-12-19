@@ -18,9 +18,9 @@ also prepares hear_case payloads for new cases. No private key needed.
 
 ## Contract
 
-GenLayer Studio chain 61999 contract `0x6cdcfad8Be002C1e6292f0e75734974A502c79f7`.
+GenLayer Studio chain 61999 contract `0x82050FB7d804E74095eF3caC3c317a070f52Ec71`.
 
-Explorer https://genlayer-explorer.vercel.app/address/0x6cdcfad8Be002C1e6292f0e75734974A502c79f7
+Explorer https://genlayer-explorer.vercel.app/address/0x82050FB7d804E74095eF3caC3c317a070f52Ec71
 
 ## Why this needs GenLayer
 
@@ -55,15 +55,19 @@ See docs/ARCHITECTURE.md. Tests: python3 tests/test_courtroom.py
 
 ## Quote validation
 
-Steward review found that an earlier version could store a nonempty
-quote even if that quote was absent from its source page. That is
-fixed. The leader must return claim_quote and defense_quote as nonempty literal substrings
-of the corresponding fetched claim and defense evidence pages, at most 240 characters, with no
-truncation. Every validator independently fetches both pages and
-rejects the leader result if either quote is not a literal substring
-of the page that validator fetched, in addition to the existing
-verdict agreement check. Invented quotes therefore cannot be stored
-as exact evidence. Local proof: `python3 tests/test_quote_validation.py`.
+Steward review on 19 December 2026 found a padded quote flaw in the
+previous version: quotes were checked after stripping whitespace, so a
+quote with surrounding space, tab, or newline could be accepted even
+though that padded form is not a literal substring of its source page.
+That is fixed and redeployed. The leader now rejects any quote whose
+original form differs from its stripped form. claim_quote and defense_quote must be
+nonempty, at most 240 characters, unpadded, and literal substrings of
+the corresponding fetched claim and defense evidence pages, with no truncation. Every
+validator independently refetches the pages and applies the same
+unpadded literal check before verdict or payout agreement. Only the
+exact validated quote is stored and displayed. Padded quotes are
+rejected outright, never normalized. Local proof:
+`python3 tests/test_quote_validation.py`.
 
 ## Safety
 

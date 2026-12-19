@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/genlayer-js@2.2.1";
 import { studionet } from "https://esm.sh/genlayer-js@2.2.1/chains";
-const CONTRACT = "0x6cdcfad8Be002C1e6292f0e75734974A502c79f7";
+const CONTRACT = "0x82050FB7d804E74095eF3caC3c317a070f52Ec71";
 const client = createClient({ chain: studionet });
 const status = document.getElementById("liveStatus");
 const box = document.getElementById("rulings");

@@ -24,4 +24,7 @@ def test_exact_quote_accepted_and_invented_quote_rejected_by_validator(
     invented = dict({'verdict': 'CLAIM_UPHELD', 'reasoning': 'ok', 'claim_quote': 'Delivered March 3', 'defense_quote': 'before March 6'})
     invented["claim_quote"] = "invented quote not on page"
     assert direct_vm.run_validator(leader_result=invented) is False
+    padded = dict({'verdict': 'CLAIM_UPHELD', 'reasoning': 'ok', 'claim_quote': 'Delivered March 3', 'defense_quote': 'before March 6'})
+    padded["claim_quote"] = " " + padded["claim_quote"] + "\n"
+    assert direct_vm.run_validator(leader_result=padded) is False
     assert direct_vm.run_validator(leader_result=dict({'verdict': 'CLAIM_UPHELD', 'reasoning': 'ok', 'claim_quote': 'Delivered March 3', 'defense_quote': 'before March 6'})) is True
